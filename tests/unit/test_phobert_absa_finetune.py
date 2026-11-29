@@ -210,3 +210,15 @@ def test_trained_phobert_artifact_zero_leakage_and_trust_api_selection() -> None
                 assert body["absa_model_used"] == eng
 
     asyncio.run(_probe())
+
+
+def test_pyproject_declares_phobert_neural_runtime_dependencies() -> None:
+    import tomllib
+
+    pyproject = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+    deps = [d.lower() for d in pyproject["project"]["dependencies"]]
+    for required_pkg in ("torch", "transformers", "safetensors"):
+        assert any(d.startswith(required_pkg) for d in deps), (
+            f"Missing {required_pkg!r} in pyproject.toml [project.dependencies]"
+        )
+
