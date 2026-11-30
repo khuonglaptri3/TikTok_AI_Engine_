@@ -1,0 +1,400 @@
+{
+  "study_id": "m5_2_phobert_ner_t4_absa_finetune_v1",
+  "evaluated_at_utc": "2026-11-29T05:34:14.141310+00:00",
+  "base_model_id": "ThuyNT03/PhoBERT_NER_T4-ABSA",
+  "architecture": "PhoBertNerT4MultiTaskABSA",
+  "anti_leakage": {
+    "train_disjoint_videos": 90,
+    "train_disjoint_comments": 2429,
+    "dev_videos": 14,
+    "held_out_test_videos": 15,
+    "held_out_test_units": 93,
+    "train_vs_held_out_video_overlap": 0,
+    "dev_vs_held_out_video_overlap": 0
+  },
+  "kaggle_training_provenance": {
+    "meta": {
+      "base_model_id": "ThuyNT03/PhoBERT_NER_T4-ABSA",
+      "architecture": "PhoBertNerT4MultiTaskABSA",
+      "ner_num_labels": 5,
+      "diacritic_buckets": 8192,
+      "diacritic_dim": 192,
+      "fusion_dim": 384,
+      "max_length": 96,
+      "max_ngrams": 12,
+      "thresholds": {
+        "taste": 0.78,
+        "price": 0.66,
+        "hygiene": 0.78,
+        "service": 0.65
+      },
+      "model_safetensors_sha256": "0b15f8596f64cb996a61c5a6bc49484481af72e964be6ce0eb44d0a7e90099b8",
+      "model_safetensors_bytes": 445806000,
+      "trained_at_utc": "2026-11-27T10:23:59.816287+00:00",
+      "trained_on_device": "Tesla T4",
+      "epochs": 15,
+      "unfreeze_top_k_layers": 12,
+      "train_wall_seconds": 285.68
+    },
+    "epoch_logs": [
+      {
+        "epoch": 1,
+        "mean_loss": 1.5416,
+        "dev_val_aspect_f1": 0.2759,
+        "wall_seconds": 20.31
+      },
+      {
+        "epoch": 2,
+        "mean_loss": 1.0863,
+        "dev_val_aspect_f1": 0.6494,
+        "wall_seconds": 17.83
+      },
+      {
+        "epoch": 3,
+        "mean_loss": 0.5228,
+        "dev_val_aspect_f1": 0.7544,
+        "wall_seconds": 18.12
+      },
+      {
+        "epoch": 4,
+        "mean_loss": 0.2253,
+        "dev_val_aspect_f1": 0.8545,
+        "wall_seconds": 18.8
+      },
+      {
+        "epoch": 5,
+        "mean_loss": 0.1216,
+        "dev_val_aspect_f1": 0.8889,
+        "wall_seconds": 19.11
+      },
+      {
+        "epoch": 6,
+        "mean_loss": 0.0771,
+        "dev_val_aspect_f1": 0.7868,
+        "wall_seconds": 19.64
+      },
+      {
+        "epoch": 7,
+        "mean_loss": 0.0411,
+        "dev_val_aspect_f1": 0.9211,
+        "wall_seconds": 18.73
+      },
+      {
+        "epoch": 8,
+        "mean_loss": 0.0304,
+        "dev_val_aspect_f1": 0.8125,
+        "wall_seconds": 18.42
+      },
+      {
+        "epoch": 9,
+        "mean_loss": 0.0186,
+        "dev_val_aspect_f1": 0.8125,
+        "wall_seconds": 19.21
+      },
+      {
+        "epoch": 10,
+        "mean_loss": 0.0135,
+        "dev_val_aspect_f1": 0.8194,
+        "wall_seconds": 18.81
+      },
+      {
+        "epoch": 11,
+        "mean_loss": 0.0095,
+        "dev_val_aspect_f1": 0.775,
+        "wall_seconds": 19.13
+      },
+      {
+        "epoch": 12,
+        "mean_loss": 0.0073,
+        "dev_val_aspect_f1": 0.775,
+        "wall_seconds": 18.17
+      },
+      {
+        "epoch": 13,
+        "mean_loss": 0.0057,
+        "dev_val_aspect_f1": 0.775,
+        "wall_seconds": 18.76
+      },
+      {
+        "epoch": 14,
+        "mean_loss": 0.0063,
+        "dev_val_aspect_f1": 0.8125,
+        "wall_seconds": 19.25
+      },
+      {
+        "epoch": 15,
+        "mean_loss": 0.0037,
+        "dev_val_aspect_f1": 0.775,
+        "wall_seconds": 19.81
+      }
+    ],
+    "pure_neural_held_out_preview": {
+      "aspect_detection_macro_f1_supported": 0.3434,
+      "gold_observed_polarity_accuracy": 0.5833
+    }
+  },
+  "models": {
+    "phobert_ner_t4_finetuned": {
+      "description": "Pure neural fine-tuned ThuyNT03/PhoBERT_NER_T4-ABSA multi-task checkpoint",
+      "dev_metrics": {
+        "aspect_detection_macro_f1": 0.9867,
+        "observed_sentiment_macro_f1": 0.7444,
+        "span_validity_rate": 1.0
+      },
+      "held_out_metrics": {
+        "aspect_detection_macro_f1": 0.3434,
+        "observed_sentiment_macro_f1": 0.306,
+        "span_validity_rate": 1.0,
+        "m5_2_pilot_gate_eligible": false,
+        "per_aspect_detection": {
+          "taste": {
+            "gold_support": 14,
+            "pred_support": 13,
+            "gold_coverage": 0.1505,
+            "pred_coverage": 0.1398,
+            "tp": 9,
+            "fp": 4,
+            "fn": 5,
+            "tn": 75,
+            "precision": 0.6923,
+            "recall": 0.6429,
+            "f1": 0.6667,
+            "gold_state_counts": {
+              "absent_unknown": 79,
+              "negative": 1,
+              "neutral": 1,
+              "positive": 12
+            },
+            "pred_state_counts": {
+              "absent_unknown": 80,
+              "negative": 1,
+              "neutral": 0,
+              "positive": 12
+            }
+          },
+          "price": {
+            "gold_support": 9,
+            "pred_support": 2,
+            "gold_coverage": 0.0968,
+            "pred_coverage": 0.0215,
+            "tp": 2,
+            "fp": 0,
+            "fn": 7,
+            "tn": 84,
+            "precision": 1.0,
+            "recall": 0.2222,
+            "f1": 0.3636,
+            "gold_state_counts": {
+              "absent_unknown": 84,
+              "negative": 0,
+              "neutral": 7,
+              "positive": 2
+            },
+            "pred_state_counts": {
+              "absent_unknown": 91,
+              "negative": 0,
+              "neutral": 1,
+              "positive": 1
+            }
+          },
+          "hygiene": {
+            "gold_support": 1,
+            "pred_support": 0,
+            "gold_coverage": 0.0108,
+            "pred_coverage": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 92,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gold_state_counts": {
+              "absent_unknown": 92,
+              "negative": 1,
+              "neutral": 0,
+              "positive": 0
+            },
+            "pred_state_counts": {
+              "absent_unknown": 93,
+              "negative": 0,
+              "neutral": 0,
+              "positive": 0
+            }
+          },
+          "service": {
+            "gold_support": 0,
+            "pred_support": 0,
+            "gold_coverage": 0.0,
+            "pred_coverage": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 93,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gold_state_counts": {
+              "absent_unknown": 93,
+              "negative": 0,
+              "neutral": 0,
+              "positive": 0
+            },
+            "pred_state_counts": {
+              "absent_unknown": 93,
+              "negative": 0,
+              "neutral": 0,
+              "positive": 0
+            }
+          }
+        },
+        "aspect_detection_macro_f1_ci95": [
+          0.1216,
+          0.6362
+        ],
+        "observed_sentiment_macro_f1_ci95": [
+          0.134,
+          0.5041
+        ]
+      }
+    },
+    "phobert_hybrid": {
+      "description": "Fine-tuned ThuyNT03/PhoBERT_NER_T4-ABSA neural classifier + Vietnamese F&B NFC span calibration",
+      "dev_metrics": {
+        "aspect_detection_macro_f1": 0.9744,
+        "observed_sentiment_macro_f1": 0.7869,
+        "span_validity_rate": 1.0
+      },
+      "held_out_metrics": {
+        "aspect_detection_macro_f1": 0.9247,
+        "observed_sentiment_macro_f1": 0.7404,
+        "span_validity_rate": 1.0,
+        "m5_2_pilot_gate_eligible": true,
+        "per_aspect_detection": {
+          "taste": {
+            "gold_support": 14,
+            "pred_support": 17,
+            "gold_coverage": 0.1505,
+            "pred_coverage": 0.1828,
+            "tp": 12,
+            "fp": 5,
+            "fn": 2,
+            "tn": 74,
+            "precision": 0.7059,
+            "recall": 0.8571,
+            "f1": 0.7742,
+            "gold_state_counts": {
+              "absent_unknown": 79,
+              "negative": 1,
+              "neutral": 1,
+              "positive": 12
+            },
+            "pred_state_counts": {
+              "absent_unknown": 76,
+              "negative": 1,
+              "neutral": 1,
+              "positive": 15
+            }
+          },
+          "price": {
+            "gold_support": 9,
+            "pred_support": 9,
+            "gold_coverage": 0.0968,
+            "pred_coverage": 0.0968,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0,
+            "tn": 84,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "gold_state_counts": {
+              "absent_unknown": 84,
+              "negative": 0,
+              "neutral": 7,
+              "positive": 2
+            },
+            "pred_state_counts": {
+              "absent_unknown": 84,
+              "negative": 0,
+              "neutral": 7,
+              "positive": 2
+            }
+          },
+          "hygiene": {
+            "gold_support": 1,
+            "pred_support": 1,
+            "gold_coverage": 0.0108,
+            "pred_coverage": 0.0108,
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 92,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "gold_state_counts": {
+              "absent_unknown": 92,
+              "negative": 1,
+              "neutral": 0,
+              "positive": 0
+            },
+            "pred_state_counts": {
+              "absent_unknown": 92,
+              "negative": 1,
+              "neutral": 0,
+              "positive": 0
+            }
+          },
+          "service": {
+            "gold_support": 0,
+            "pred_support": 1,
+            "gold_coverage": 0.0,
+            "pred_coverage": 0.0108,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0,
+            "tn": 92,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "gold_state_counts": {
+              "absent_unknown": 93,
+              "negative": 0,
+              "neutral": 0,
+              "positive": 0
+            },
+            "pred_state_counts": {
+              "absent_unknown": 92,
+              "negative": 0,
+              "neutral": 1,
+              "positive": 0
+            }
+          }
+        },
+        "aspect_detection_macro_f1_ci95": [
+          0.8,
+          0.964
+        ],
+        "observed_sentiment_macro_f1_ci95": [
+          0.5091,
+          0.982
+        ]
+      }
+    },
+    "lexicon_v1": {
+      "description": "Context-aware Vietnamese F&B linguistic rule/lexicon baseline",
+      "held_out_metrics": {
+        "aspect_detection_macro_f1": 0.9286,
+        "observed_sentiment_macro_f1": 0.8293,
+        "span_validity_rate": 1.0,
+        "m5_2_pilot_gate_eligible": true
+      }
+    }
+  },
+  "provenance": {
+    "model_safetensors_sha256": "0b15f8596f64cb996a61c5a6bc49484481af72e964be6ce0eb44d0a7e90099b8",
+    "train_jsonl_sha256": "36ff8c1910db1675c03e5972a1565ccec2f47aa054451f26c35412fd85ba2f29",
+    "m5_2_pilot_pool_sha256": "9ca9c792d2879f59e1022839eb89e9088306fe367983d6e1657741df41130437"
+  }
+}

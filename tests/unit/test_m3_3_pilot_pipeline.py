@@ -459,6 +459,8 @@ def test_m3_3_preflight_auto_creators_dotenv_and_resume_forwarding(
     dotenv_path.write_text("ms_token=home_cookie_token_abc\n", encoding="utf-8")
     monkeypatch.delenv("MS_TOKEN", raising=False)
     monkeypatch.delenv("ms_token", raising=False)
+    monkeypatch.delenv("TIKTOK_COOKIES_FILE", raising=False)
+    monkeypatch.delenv("tiktok_cookies_file", raising=False)
     monkeypatch.setattr("shutil.which", lambda name, path=None: f"/usr/bin/{name}")
 
     cfg = M33PilotConfig(
@@ -596,6 +598,8 @@ def test_fix_m3_3_same_config_resume_avoids_gold_snapshot_collision(
 
     # Non-resume preflight on an already-existing output_gold_dir warns/blocks upfront before crawling
     monkeypatch.setenv("MS_TOKEN", "tok_test")
+    monkeypatch.delenv("TIKTOK_COOKIES_FILE", raising=False)
+    monkeypatch.delenv("tiktok_cookies_file", raising=False)
     monkeypatch.setattr("shutil.which", lambda name, path=None: f"/usr/bin/{name}")
     pf_collide = run_m3_3_preflight(
         cfg_initial.model_copy(update={"mode": "live_pilot", "allow_live_network": True, "creators": ["hist_creator"], "resume": False}),

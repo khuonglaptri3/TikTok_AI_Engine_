@@ -1,0 +1,23 @@
+{
+  "base_model_id": "ThuyNT03/PhoBERT_NER_T4-ABSA",
+  "architecture": "PhoBertNerT4MultiTaskABSA",
+  "ner_num_labels": 5,
+  "diacritic_buckets": 8192,
+  "diacritic_dim": 192,
+  "fusion_dim": 384,
+  "max_length": 96,
+  "max_ngrams": 12,
+  "thresholds": {
+    "taste": 0.78,
+    "price": 0.66,
+    "hygiene": 0.78,
+    "service": 0.65
+  },
+  "model_safetensors_sha256": "0b15f8596f64cb996a61c5a6bc49484481af72e964be6ce0eb44d0a7e90099b8",
+  "model_safetensors_bytes": 445806000,
+  "trained_at_utc": "2026-11-27T10:23:59.816287+00:00",
+  "trained_on_device": "Tesla T4",
+  "epochs": 15,
+  "unfreeze_top_k_layers": 12,
+  "train_wall_seconds": 285.68
+}
