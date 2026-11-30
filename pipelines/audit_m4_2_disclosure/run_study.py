@@ -38,6 +38,7 @@ def sample_historical_review_100(df: pd.DataFrame, *, seed: int = 42) -> list[di
     """Sample 100 stratified historical texts with deterministic 30 double-review overlap."""
     rng = np.random.default_rng(seed)
     work = df.copy()
+
     work["observed_flag_status"] = [
         classify_observed_disclosure_flags(bool(a), bool(e))
         for a, e in zip(
